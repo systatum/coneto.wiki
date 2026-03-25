@@ -4,7 +4,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 
 ---
 
-## Controls
+### Controls
 
 - **Button Tip**: `9992999` → drawer  
 - **Timeline**: `20` → outline when hovering  
@@ -16,7 +16,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 
 ---
 
-## Stage
+### Stage
 
 - **FieldLane**: `9992999` → drawer  
 - **DrawerTab**: `9991999` → wrapper  
@@ -29,7 +29,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 
 ---
 
-## Content
+### Content
 
 - **Statusbar**: `9991999` → wrapper  
 - **Tooltip**: `9992999` → drawer  
@@ -37,7 +37,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 
 ---
 
-## Inputs
+### Inputs
 
 - **Capsule**: `10` → bottom line selected  
 - **Datebox**: `9992999` → drawer  
