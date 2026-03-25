@@ -1,5 +1,3 @@
-# Every Use Case, Beautifully Covered by Coneto
-
 Coneto is a shared component library created by [Systatum](https://systatum.com), designed with modernity, simplicity, and usability at its core.
 
 Our components are organized into four primary categories:
