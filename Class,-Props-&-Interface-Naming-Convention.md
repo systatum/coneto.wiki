@@ -179,9 +179,13 @@ export type DocumentViewerInitialZoom = 75 | 100
 ```
 
 ## When to bend the rules
+
 These rules are defaults, not constraints. Minor inconsistencies will
 exist. That is acceptable.
 
 The goal is not rigid enforcement but maintaining a codebase where
 types are immediately understandable. If a deviation improves clarity,
 it is valid. If it introduces ambiguity, it is not.
+
+Interesting discussion on these rules, and its exceptions, can be explored
+in [this PR](https://github.com/systatum/coneto/pull/335).
