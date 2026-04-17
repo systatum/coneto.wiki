@@ -1,17 +1,15 @@
-## Core rule
+## Component props
+
 When you have a component called `X`, its props interface is `XProps`.
 Example: `NavTab` → `NavTabProps`. This keeps things simple, consistent,
 and predictable across the codebase. No guesswork, no variation.
 
-## Nested property types
 If a property inside `XProps` needs its own custom type, name it
-`ComponentName + FieldName`. Do not add `Props` unless the type is
+`ComponentName + FieldName`, do not add `Props` unless the type is
 actually meant to be passed as props to another component.
 
-The intent here is clarity. A type should describe what it represents,
-not how it is used somewhere else.
-
 ***Good example***
+
 ```ts
 export interface NavTabProps {
   tabs?: NavTabTab[];        // describes a single tab
@@ -21,6 +19,7 @@ export interface NavTabProps {
 ```
 
 ***Bad example***
+
 ```ts
 export interface NavTabProps {
   tabs?: NavTabTabProps[];   // unnecessary "Props"
@@ -52,47 +51,42 @@ export interface NavTabContentProps {
 
 The second version is immediately readable. No translation step.
 
-:warning: Exception: there are cases where strict application of the rule reduces clarity. If a field is explicitly another component’s props, keep its name:
+**Exceptions**: there are cases where strict application of the rule reduces clarity:
 
-```ts
-export interface CardProps {
-  icon?: FigureProps;           // data shape
-  menuButton?: MenuButtonProps; // actual component props
-}
-```
+1. Avoid re-wrapping `FigureProps`. Re-wrapping here means creating a new type that simply renames an existing one.
 
-If a field name ends with `on`, drop it in the type name:
+    ***Bad example***
+    ```ts
+    export type ButtonIcon = FigureProps;
+    export interface ButtonProps {
+      icon?: ButtonIcon;
+    }
+    ```
 
-```ts
-export interface ButtonProps {
-  showSubMenuOn?: ButtonShowSubMenuPosition;
-}
-```
+    ***Better***
 
-The `on` suffix is part of the field semantics, not the type itself.
+    ```ts
+    export interface ButtonProps {
+      icon?: FigureProps;
+    }
+    ```
 
-## Avoid wrapper types
-Do not create a new type that simply renames an existing one.
+1. If a field name ends with `on`, drop it in the type name and use
+  `Position` instead:
 
-***Bad example***
-```ts
-export type ButtonIcon = FigureProps;
-export interface ButtonProps {
-  icon?: ButtonIcon;
-}
-```
+    ```ts
+    export interface ButtonProps {
+      showSubMenuOn?: ButtonShowSubMenuPosition;
+    }
+    ```
 
-This adds indirection without meaning. The reader now has to resolve
-ButtonIcon → FigureProps for no benefit.
+    The `on` suffix is part of the field semantics, not the type itself.
 
-***Better***
-```ts
-export interface ButtonProps {
-  icon?: FigureProps;
-}
-```
+## Functions
 
-Introduce a custom type only when it adds real semantic value.
+For a function, the pattern is: `XArgs`, so if we need to type the args
+of a function called `onComplete`, the name of such type should be
+`OnCompleteFunctionArgs`
 
 ## Styles and labels
 Use plural forms: `XStyles` and `XLabels`.
