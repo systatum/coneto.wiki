@@ -1,10 +1,38 @@
+This standardization keeps things simple, consistent,
+and predictable across the codebase. No guesswork, no variation.
+
 ## Component props
 
 When you have a component called `X`, its props interface is `XProps`.
-Example: `NavTab` → `NavTabProps`. This keeps things simple, consistent,
-and predictable across the codebase. No guesswork, no variation.
+Example: `NavTab` → `NavTabProps`. The “Props” suffix implies something
+is being passed into a component. Using it for plain data structures
+creates confusion and forces readers to mentally resolve what the
+type actually represents.
 
-If a property inside `XProps` needs its own custom type, name it
+Compare this:
+
+```ts
+export interface NavTabContentProps {
+  actions?: SubMenuNavTab[]; // unclear meaning
+  subItems?: NavTabSubItemsContentProps[]; // overly verbose
+}
+```
+
+With this:
+
+```ts
+export interface NavTabContentProps {
+  actions?: NavTabAction[];
+  subItems?: NavTabSubItem[];
+}
+```
+
+The second version is immediately readable, and standardized, right?
+We will discuss the rules further.
+
+## Field naming
+
+If a field (or property) inside `XProps` needs its own custom type, name it
 `ComponentName + FieldName`, do not add `Props` unless the type is
 actually meant to be passed as props to another component.
 
@@ -26,30 +54,6 @@ export interface NavTabProps {
   actions?: NavTabActionProps[];
 }
 ```
-
-The “Props” suffix implies something is being passed into a component.
-Using it for plain data structures creates confusion and forces readers
-to mentally resolve what the type actually represents.
-
-Compare this:
-
-```ts
-export interface NavTabContentProps {
-  actions?: SubMenuNavTab[]; // unclear meaning
-  subItems?: NavTabSubItemsContentProps[]; // overly verbose
-}
-```
-
-With this:
-
-```ts
-export interface NavTabContentProps {
-  actions?: NavTabAction[];
-  subItems?: NavTabSubItem[];
-}
-```
-
-The second version is immediately readable. No translation step.
 
 **Exceptions**: there are cases where strict application of the rule reduces clarity:
 
@@ -123,23 +127,47 @@ export interface TipMenuProps {
 Same principle as `number[]`. The type stays singular; the container
 expresses multiplicity.
 
-## Type aliases, enums, and const objects
-Name types as `ComponentName + FieldName`. Avoid `Type` or `Props`
-suffixes.
+## Constant objects
 
 Use full, readable keys in const objects. No abbreviations. This is to remove the need for documentation lookup.
 
 ***Bad example***
+
 ```ts
 export const CardShadow = { Sm: "sm", Md: "md" }
 ```
 
 ***Good example***
+
 ```ts
 export const CardShadow = { Small: "sm", Medium: "md" }
 ```
 
-Consider making a type out of a const, like in this case, when appropriate:
+Keep key and value aligned, as much as possible. This is a bad
+example:
+
+```ts
+export const FormFieldRowJustifyPosition = {
+  Center: "center",
+  Start: "flex-start", // BAD: key-value mismatch
+  End: "flex-end", // BAD: key-value mismatch
+  Between: "space-between", // BAD: key-value mismatch 
+};
+```
+
+Better:
+
+```ts
+export const FormFieldRowJustifyPosition = {
+  Center: "center",
+  Start: "start",
+  End: "end",
+  SpaceBetween: "space-between",
+} as const;
+```
+
+Consider making a type out of a const, such that the keys document intent
+and the type enforces it, like in this case:
 
 ```ts
 export const TipMenuVariant = {
@@ -156,7 +184,7 @@ export interface TipMenuProps {
 ```
 
 This pattern allows both readable access (`TipMenuVariant.Small`) and
-direct usage (`"sm"`). The keys document intent; the type enforces it.
+direct usage (`"sm"`).
 
 For numeric values, avoid const objects entirely:
 
