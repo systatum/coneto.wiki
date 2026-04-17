@@ -182,4 +182,4 @@ types are immediately understandable. If a deviation improves clarity,
 it is valid. If it introduces ambiguity, it is not.
 
 Interesting discussion on these rules, and its exceptions, can be explored
-in [this PR](https://github.com/systatum/coneto/pull/335).
+in [this PR](https://github.com/systatum/coneto/pull/335), [here](https://github.com/systatum/coneto/pull/355#discussion_r3098646183).
