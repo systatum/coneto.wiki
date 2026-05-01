@@ -20,7 +20,7 @@
   
    Verify that everything works as expected:
    - Run E2E or unit tests
-   - Manual testing:
+   - Manual testing (requires Cypress installed: `./node_modules/.bin/cypress install`):
   `pnpm test-open`
    - Automated testing:
   `pnpm test-run` or `pnpm test-run-component`
