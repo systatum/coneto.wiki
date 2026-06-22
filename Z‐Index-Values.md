@@ -20,7 +20,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 
 - **FieldLane**: `9992999` → drawer  
 - **DrawerTab**: `9991999` → wrapper  
-- **PaperDialog**: `9991999` → wrapper  
+- **PaperDialog**: `9994999` → wrapper  
 - **ModalDialog**: `9991999` → wrapper  
 - **OverlayBlocker**: `9991998` → wrapper  
 - **Toast**: `9995999` -> container
