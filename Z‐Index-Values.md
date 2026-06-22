@@ -23,6 +23,7 @@ Each value represents the priority of an element when overlapping occurs. Higher
 - **PaperDialog**: `9991999` → wrapper  
 - **ModalDialog**: `9991999` → wrapper  
 - **OverlayBlocker**: `9991998` → wrapper  
+- **Toast**: `9995999` -> container
 - **NavTab**:
   - `8` → container context menu  
   - `9992999` → drawer  
