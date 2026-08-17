@@ -90,8 +90,10 @@ To publish Coneto to npm, follow these steps:
 4. Publish to npm
 
    ```bash
-   npm public --access public
+   npm publish --access public
    ```
+
+  :warning: Always publish from a release tag!
 
 5. Verify the release using **2FA** on npmjs (if enabled):
 
